@@ -21,7 +21,7 @@ To make the puzzle non-trivial yet deterministic, generated grids must satisfy t
 ## 2. Tokenization & Combinatorial Pairing
 
 ### Bidirectional Token Encoding
-Each participant's name is normalized and mapped to a 2-character token formed by concatenating its **last and first letter** (e.g., `"Marco"` $\rightarrow$ `"OM"`). 
+Each participant's name is normalized and mapped to a 2-character token formed by concatenating its **last and first letter** (e.g., `"Marco"` $`\rightarrow`$ `"OM"`). 
 
 This keeps all grid cells uniform in width while breaking immediate visual recognition. If two names collide on the same token, initialization fails explicitly (`[ERR 002]`).
 
@@ -60,7 +60,7 @@ To quantify how easily a human observer can spot the winning token at a glance, 
  
 Let $n_i$ be the occurrence count of the $i$-th candidate token ($i = 1, \dots, m$) in a grid of size $L^2$, and let $x_i = \frac{n_i}{L^2}$ denote its relative frequency. For a sensitivity exponent $\gamma > 0$:
 
-$$GI = \left( \frac{1}{m} \sum_{i=1}^{m} \left\vert{} x_i - \frac{1}{m} \right\vert{}^\gamma \right)^{\frac{1}{\gamma}}$$
+$$GI = \left( \frac{1}{m} \sum_{i=1}^{m} \left\lvert x_i - \frac{1}{m} \right\rvert^\gamma \right)^{\frac{1}{\gamma}}$$
 
 ### Normalization in $[0, 1]$
 The theoretical minimum $GI = 0$ occurs when all $m$ candidates appear with identical frequency $x_i = 1/m$ (maximum camouflage, though invalid as a grid since no unique mode exists).
@@ -74,9 +74,9 @@ Dividing by $GI_{\max}$ yields the **Normalized Intuition Degree**:
 $$\widetilde{GI} = \frac{GI}{GI_{\max}} \in [0, 1]$$
 
 ### Hyperparameters & Design Constraints
-* **Exponent $\gamma$ (`gamma = 3`):** Acts as a peak penalty. Higher values of $\gamma$ disproportionately amplify large deviations $\vert{}x_i - 1/m\vert{}$, aggressively rejecting grids where the target token spikes above the background noise.
-* **Threshold $\widetilde{GI}_{\text{cap}}$ (`GI_cap = 0.3`):** Sets the maximum allowed intuitiveness. Grids are generated via rejection sampling until both the unique-mode condition and $\widetilde{GI} \le \widetilde{GI}_{\text{cap}}$ hold (bounded by `max_attempts = 100000` to prevent non-termination under overly restrictive parameters).
-* **Minimum Grid Size ($L \ge 3$):** Cases $L = 1$ and $L = 2$ are excluded by design. For $L = 1$, a single cell forces $\widetilde{GI} = 1.0$; for $L = 2$ ($4$ cells), discrete frequency steps are too coarse to produce a unique mode without exceeding low $\widetilde{GI}_{\text{cap}}$ thresholds.
+* **Exponent $\gamma$ (`gamma = 3`):** Acts as a peak penalty. Higher values of $\gamma$ disproportionately amplify large deviations $`\lvert x_i - 1/m \rvert`$, aggressively rejecting grids where the target token spikes above the background noise.
+* **Threshold $`\widetilde{GI}_{\text{cap}}`$ (`GI_cap = 0.3`):** Sets the maximum allowed intuitiveness. Grids are generated via rejection sampling until both the unique-mode condition and $`\widetilde{GI} \leq \widetilde{GI}_{\text{cap}}`$ hold (bounded by `max_attempts = 100000` to prevent non-termination under overly restrictive parameters).
+* **Minimum Grid Size ($L \ge 3$):** Cases $L = 1$ and $L = 2$ are excluded by design. For $L = 1$, a single cell forces $`\widetilde{GI} = 1.0`$; for $L = 2$ ($4$ cells), discrete frequency steps are too coarse to produce a unique mode without exceeding low $`\widetilde{GI}_{\text{cap}}`$ thresholds.
 
 ---
 
@@ -126,7 +126,7 @@ AL OM AL AL
 AG AL OM OM
 ```
 
-*(Decoding the modal tokens: **Marco** $\rightarrow$ `AS` (Sofia, 7), **Giulia** $\rightarrow$ `OM` (Marco, 6), **Luca** $\rightarrow$ `AG` (Giulia, 7), **Sofia** $\rightarrow$ `AL` (Luca, 7).)*
+> **Decoding the modal tokens:** **Marco** $`\rightarrow`$ `AS` (Sofia, 7), **Giulia** $`\rightarrow`$ `OM` (Marco, 6), **Luca** $`\rightarrow`$ `AG` (Giulia, 7), **Sofia** $`\rightarrow`$ `AL` (Luca, 7).
 
 ---
 
