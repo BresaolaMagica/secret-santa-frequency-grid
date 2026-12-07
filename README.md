@@ -75,7 +75,7 @@ $$\widetilde{GI} = \frac{GI}{GI_{\max}} \in [0, 1]$$
 
 ### Hyperparameters & Design Constraints
 * **Exponent $\gamma$ (`gamma = 3`):** Acts as a peak penalty. Higher values of $\gamma$ disproportionately amplify large deviations $\vert{}x_i - 1/m\vert{}$, aggressively rejecting grids where the target token spikes above the background noise.
-* **Threshold $\widetilde{GI}_{\text{cap}}$ (`GI_cap = 0.3`):** Sets the maximum allowed intuitiveness. Grids are generated via rejection sampling until both the unique-mode condition and $\widetilde{GI} \le \widetilde{GI}_{\text{cap}}  $ hold (bounded by `max_attempts = 100000` to prevent non-termination under overly restrictive parameters).
+* **Threshold $\widetilde{GI}_{\text{cap}}$ (`GI_cap = 0.3`):** Sets the maximum allowed intuitiveness. Grids are generated via rejection sampling until both the unique-mode condition and $\widetilde{GI} \le \widetilde{GI}_{\text{cap}}$ hold (bounded by `max_attempts = 100000` to prevent non-termination under overly restrictive parameters).
 * **Minimum Grid Size ($L \ge 3$):** Cases $L = 1$ and $L = 2$ are excluded by design. For $L = 1$, a single cell forces $\widetilde{GI} = 1.0$; for $L = 2$ ($4$ cells), discrete frequency steps are too coarse to produce a unique mode without exceeding low $\widetilde{GI}_{\text{cap}}$ thresholds.
 
 ---
