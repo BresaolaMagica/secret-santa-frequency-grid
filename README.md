@@ -56,7 +56,7 @@ Although rendered as a 2D $L \times L$ matrix for readability, all statistical t
 To quantify how easily a human observer can spot the winning token at a glance, we define the **Intuition Degree ($GI$)** as the $L^\gamma$-dispersion of the empirical token frequencies from the discrete uniform distribution $1/m$.
 
 > **NOTE:** Why is the Intuition Degree called GI?
-> I gave this number an Italian name (Grado di Intuizione) and the acronym came from that name: GI.
+> I gave this number an Italian name (Grado di Intuizione) and the acronym came from that name.
  
 Let $n_i$ be the occurrence count of the $i$-th candidate token ($i = 1, \dots, m$) in a grid of size $L^2$, and let $x_i = \frac{n_i}{L^2}$ denote its relative frequency. For a sensitivity exponent $\gamma > 0$:
 
