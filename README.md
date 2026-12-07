@@ -10,7 +10,7 @@ A basic Secret Santa generator outputs a plain text pairing a giver to a receive
 
 This project introduces an obfuscation layer: each giver receives a square matrix of 2-letter tokens where their assigned recipient appears slightly more frequently than any other participant.
 
-In this way, if the host is careful and honest, he won't know all the pairs, keeping him flawlessly in the game. 
+In this way, if the host is careful and honest, he won't know the pairs, keeping him flawlessly in the game. 
 
 To make the puzzle non-trivial yet deterministic, generated grids must satisfy two competing criteria:
 1. **Unambiguous solution:** There must be a single, strictly dominant token (no ties for the maximum frequency).
