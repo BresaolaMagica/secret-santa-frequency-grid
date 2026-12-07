@@ -1,6 +1,6 @@
 # Secret Santa Frequency-Grid Engine
 
-A probabilistic Secret Santa assignment engine that pairs participants via combinatorial derangements and encodes each recipient inside an $L \times L$ character grid.
+A probabilistic Secret Santa assignment engine that pairs participants via combinatorial derangements and uses an $L \times L$ character grid to obfuscate pairs to the host.
 
 ---
 
@@ -13,7 +13,7 @@ This project introduces an obfuscation layer: each giver receives a square matri
 In this way, if the host is careful and honest, he won't know the pairs, keeping him flawlessly in the game. 
 
 To make the puzzle non-trivial yet deterministic, generated grids must satisfy two competing criteria:
-1. **Unambiguous solution:** There must be a single, strictly dominant token (no ties for the maximum frequency).
+1. **Unambiguous solution:** There must be a single, strictly dominant token.
 2. **Controlled visual entropy:** The winning token must not stand out immediately; background noise must remain close to a uniform distribution.
 
 ---
@@ -25,8 +25,8 @@ Each participant's name is normalized and mapped to a 2-character token formed b
 
 This keeps all grid cells uniform in width while breaking immediate visual recognition. If two names collide on the same token, initialization fails explicitly (`[ERR 002]`).
 
-> **NOTE:** This method of generating tokens is obviously not optimal because it's prone to collisions.
-> I needed this program for myself and it worked for my use case and, despite being flawed, it serves well for the program demonstration.
+> **NOTE:** This method of generating tokens is very prone to collisions and, for that reason, not ideal.
+> However, the tokenization function is isolated and has a clear contract, making it easy to substitute.
 
 ### Derangements via Rejection Sampling
 For $N \ge 3$ participants, a valid Secret Santa assignment is a **derangement**—a permutation $\sigma$ of the participant set $S$ with no fixed points:
@@ -76,7 +76,7 @@ $$\widetilde{GI} = \frac{GI}{GI_{\max}} \in [0, 1]$$
 ### Hyperparameters & Design Constraints
 * **Exponent $\gamma$ (`gamma = 3`):** Acts as a peak penalty. Higher values of $\gamma$ disproportionately amplify large deviations $`\lvert x_i - 1/m \rvert`$, aggressively rejecting grids where the target token spikes above the background noise.
 * **Threshold $`\widetilde{GI}_{\text{cap}}`$ (`GI_cap = 0.3`):** Sets the maximum allowed intuitiveness. Grids are generated via rejection sampling until both the unique-mode condition and $`\widetilde{GI} \leq \widetilde{GI}_{\text{cap}}`$ hold (bounded by `max_attempts = 100000` to prevent non-termination under overly restrictive parameters).
-* **Minimum Grid Size ($L \ge 3$):** Cases $L = 1$ and $L = 2$ are excluded by design. For $L = 1$, a single cell forces $`\widetilde{GI} = 1.0`$; for $L = 2$ ($4$ cells), discrete frequency steps are too coarse to produce a unique mode without exceeding low $`\widetilde{GI}_{\text{cap}}`$ thresholds.
+* **Minimum Grid Size ($L \ge 3$):** Cases $L = 1$ and $L = 2$ are excluded by design. For $L = 1$, a single cell forces $`\widetilde{GI} = 1.0`$; for $L = 2$ ($4$ cells), the discrete frequency steps are too coarse to produce a unique mode without exceeding low $`\widetilde{GI}_{\text{cap}}`$ thresholds.
 
 ---
 
